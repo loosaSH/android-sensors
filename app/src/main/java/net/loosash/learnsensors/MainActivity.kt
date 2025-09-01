@@ -4,54 +4,61 @@ import android.content.Intent
 import android.hardware.Sensor
 import androidx.appcompat.app.AppCompatActivity
 import android.os.Bundle
-import kotlinx.android.synthetic.main.activity_main.*
+import net.loosash.learnsensors.databinding.ActivityMainBinding
 
 class MainActivity : AppCompatActivity() {
 
 
     private var mSensor: Sensor? = null
+    private lateinit var binding: ActivityMainBinding
 
     override fun onCreate(savedInstanceState: Bundle?) {
         super.onCreate(savedInstanceState)
-        setContentView(R.layout.activity_main)
-        btn_acceleration.setOnClickListener {
+        binding = ActivityMainBinding.inflate(layoutInflater)
+        setContentView(binding.root)
+        binding.btnAcceleration.setOnClickListener {
             startActivity(Intent(this, AccelerationActivity::class.java))
         }
 
 
-        btn_gravity.setOnClickListener {
+        binding.btnGravity.setOnClickListener {
             startActivity(Intent(this, GravityActivity::class.java))
         }
 
-        btn_linear_acceleration.setOnClickListener {
+        binding.btnLinearAcceleration.setOnClickListener {
             startActivity(Intent(this, LinearAccelerationActivity::class.java))
         }
 
-        btn_gyroscope.setOnClickListener {
+        binding.btnGyroscope.setOnClickListener {
             startActivity(Intent(this, GyroscopeActivity::class.java))
         }
 
-        btn_orientation.setOnClickListener {
+        binding.btnOrientation.setOnClickListener {
             startActivity(Intent(this, OrientationActivity::class.java))
         }
 
-        btn_magnetic_field.setOnClickListener {
+        binding.btnVectorOrientation.setOnClickListener {
+            startActivity(Intent(this, OrientationVectorActivity::class.java))
+
+        }
+
+        binding.btnMagneticField.setOnClickListener {
             startActivity(Intent(this, MagneticFieldActivity::class.java))
         }
 
-        btn_temperature.setOnClickListener {
+        binding.btnTemperature.setOnClickListener {
             startActivity(Intent(this, TemperatureActivity::class.java))
         }
 
-        btn_light.setOnClickListener {
+        binding.btnLight.setOnClickListener {
             startActivity(Intent(this, LightActivity::class.java))
         }
 
-        btn_pressure.setOnClickListener {
+        binding.btnPressure.setOnClickListener {
             startActivity(Intent(this, PressureActivity::class.java))
         }
 
-        btn_proximity.setOnClickListener {
+        binding.btnProximity.setOnClickListener {
             startActivity(Intent(this, ProximityActivity::class.java))
         }
 

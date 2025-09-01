@@ -10,7 +10,7 @@ import android.os.Bundle
 import android.util.Log
 import android.widget.ArrayAdapter
 import android.widget.Toast
-import kotlinx.android.synthetic.main.activity_acceleration.*
+import net.loosash.learnsensors.databinding.ActivityAccelerationBinding
 import java.lang.Exception
 
 class GravityActivity : AppCompatActivity(), SensorEventListener {
@@ -29,15 +29,17 @@ class GravityActivity : AppCompatActivity(), SensorEventListener {
     private var oldZGravity: Float = 0f
 
     private var referenceValue: Float = 0.5f
+    private lateinit var binding: ActivityAccelerationBinding
 
 
     override fun onCreate(savedInstanceState: Bundle?) {
         super.onCreate(savedInstanceState)
-        setContentView(R.layout.activity_acceleration)
+        binding = ActivityAccelerationBinding.inflate(layoutInflater)
+        setContentView(binding.root)
 
-        btn_confirm.setOnClickListener {
+        binding.btnConfirm.setOnClickListener {
             try {
-                referenceValue = et_reference_value.text.toString().toFloat()
+                referenceValue = binding.etReferenceValue.text.toString().toFloat()
                 gravityData.clear()
                 adapter.notifyDataSetChanged()
             } catch (e: Exception) {
@@ -47,7 +49,7 @@ class GravityActivity : AppCompatActivity(), SensorEventListener {
 
 
         adapter = ArrayAdapter(this, android.R.layout.simple_list_item_1, android.R.id.text1, gravityData)
-        lv_acceleration.adapter = adapter
+        binding.lvAcceleration.adapter = adapter
 
         sensorManager = getSystemService(Context.SENSOR_SERVICE) as SensorManager
         sensorManager.registerListener(
@@ -90,7 +92,7 @@ class GravityActivity : AppCompatActivity(), SensorEventListener {
 
 
     override fun onResume() {
-        super.onResume()
+        super.onResume() 
         sensorManager.registerListener(
             this, sensorManager.getDefaultSensor(TYPE),
             SensorManager.SENSOR_DELAY_NORMAL
@@ -104,3 +106,4 @@ class GravityActivity : AppCompatActivity(), SensorEventListener {
 
 
 }
+

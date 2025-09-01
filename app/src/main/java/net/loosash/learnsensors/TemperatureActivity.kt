@@ -10,7 +10,7 @@ import android.os.Bundle
 import android.util.Log
 import android.widget.ArrayAdapter
 import android.widget.Toast
-import kotlinx.android.synthetic.main.activity_acceleration.*
+import net.loosash.learnsensors.databinding.ActivityAccelerationBinding
 import java.lang.Exception
 
 
@@ -29,15 +29,17 @@ class TemperatureActivity : AppCompatActivity(), SensorEventListener {
     private var oldZ: Float = 0f
 
     private var referenceValue: Float = 0f
+    private lateinit var binding: ActivityAccelerationBinding
 
 
     override fun onCreate(savedInstanceState: Bundle?) {
         super.onCreate(savedInstanceState)
-        setContentView(R.layout.activity_acceleration)
+        binding = ActivityAccelerationBinding.inflate(layoutInflater)
+        setContentView(binding.root)
 
-        btn_confirm.setOnClickListener {
+        binding.btnConfirm.setOnClickListener {
             try {
-                referenceValue = et_reference_value.text.toString().toFloat()
+                referenceValue = binding.etReferenceValue.text.toString().toFloat()
                 orientationData.clear()
                 adapter.notifyDataSetChanged()
             } catch (e: Exception) {
@@ -47,7 +49,7 @@ class TemperatureActivity : AppCompatActivity(), SensorEventListener {
 
 
         adapter = ArrayAdapter(this, android.R.layout.simple_list_item_1, android.R.id.text1, orientationData)
-        lv_acceleration.adapter = adapter
+        binding.lvAcceleration.adapter = adapter
 
         sensorManager = getSystemService(Context.SENSOR_SERVICE) as SensorManager
         sensorManager.registerListener(
